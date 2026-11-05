@@ -30,7 +30,8 @@ inside sneat.app.
   intouchkeeper.app landing (`landings/`).
 - The public `@sneat/extension-intouchios-contract` lives in
   [`sneat-co/sneat-ext-contracts`](https://github.com/sneat-co/sneat-ext-contracts)
-  as `libs/intouchios/` (not yet created).
+  as `libs/intouchios/` (published at 0.1.0; still the template's starter
+  list types — the relationship-memory types replace them as the spec lands).
 
 ## Layout
 

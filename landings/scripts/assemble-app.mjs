@@ -27,8 +27,7 @@ try {
 }
 
 // Assemble exactly once per astro build: a second run would move the app shell
-// over the landing home. Forks rename the app root selector (`intouchios-root`);
-// customize.sh rewrites it everywhere, this file included.
+// over the landing home. The app root selector is `intouchios-root`.
 let home;
 try {
   home = await readFile(`${DIST}/index.html`, 'utf8');
