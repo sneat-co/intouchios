@@ -29,3 +29,11 @@ Key rules:
 
 Backend wiring, frontend apps, and UX:
 https://github.com/sneat-co/sneat-libs/blob/main/docs/extension-standards/README.md
+
+## Naming: InTouchKeeper is the brand, `intouchios` is internal
+
+Founder ruling (2026-11-05): users must never see `intouchios`. Every
+user-visible string (page titles, `<title>`, `appTitle`, headers, meta tags,
+aria labels, emails, bot messages) says **InTouchKeeper**. `intouchios` stays
+only in code identifiers, package names, the repo/worker name and other
+internal IDs.

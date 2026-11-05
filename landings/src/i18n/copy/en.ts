@@ -13,7 +13,7 @@ import type { Copy } from './types';
 
 export const en: Copy = {
   site: {
-    brand: 'Intouchios',
+    brand: 'InTouchKeeper',
     // tld: '.app',
     headline: 'A clear, benefit-led',
     headlineAccent: 'headline.',
@@ -23,9 +23,9 @@ export const en: Copy = {
     ctaPrimary: 'Get started free',
     ctaSecondary: 'See how it works',
     microcopy: '✨ A few trust signals · 🔒 Privacy-first · 🆓 Free to start',
-    seoTitle: 'Intouchios — a short, benefit-led tagline.',
+    seoTitle: 'InTouchKeeper — stay close to the people who matter.',
     seoDescription:
-      "One or two sentences describing what your product does and who it's for. This is the default meta description; override it per page.",
+      'InTouchKeeper helps you stay in touch with friends and family far away: remember what matters to them, notice the moments worth replying to, and reconnect in your own words.',
   },
 
   nav: [
@@ -85,7 +85,7 @@ export const en: Copy = {
   },
 
   footer: {
-    tagline: 'A short one-line description of your product.',
+    tagline: 'Stay close to the people who matter.',
     productTitle: 'Product',
     product: [
       { label: 'How it works', href: '#how-it-works' },
@@ -102,9 +102,9 @@ export const en: Copy = {
   },
 
   privacyPage: {
-    seoTitle: 'Privacy — Intouchios',
+    seoTitle: 'Privacy — InTouchKeeper',
     seoDescription:
-      'How Intouchios handles your information: privacy-first, you own your data.',
+      'How InTouchKeeper handles your information: privacy-first, you own your data.',
     eyebrow: 'Privacy',
     title: 'Your information, handled with care',
     lede: 'TODO(copy): write your privacy stance. Keep it plain-language and honest. Below are starter headings you can adapt.',
@@ -133,9 +133,9 @@ export const en: Copy = {
   // are NOT (not a bank, not a broker, not the organiser) before you say
   // anything else. Delete the sections that don't apply.
   termsPage: {
-    seoTitle: 'Terms — Intouchios',
+    seoTitle: 'Terms — InTouchKeeper',
     seoDescription:
-      'The rules of the road for using Intouchios: what you agree to, and what we owe you.',
+      'The rules of the road for using InTouchKeeper: what you agree to, and what we owe you.',
     eyebrow: 'Terms',
     title: 'The rules of the road',
     lede: "TODO(copy): write the deal in plain English — what someone is agreeing to by using this, and what you owe them back. Written to be read, not to be defensible.",
@@ -171,7 +171,7 @@ export const en: Copy = {
   a11y: {
     skipToContent: 'Skip to content',
     primaryNav: 'Primary',
-    brandHome: 'Intouchios home',
+    brandHome: 'InTouchKeeper home',
     productNav: 'Product',
     moreNav: 'More',
   },
