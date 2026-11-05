@@ -47,7 +47,7 @@ at Cloudflare). If it isn't, add it in the dashboard first.
 
 ### 2. Set your domain in three places
 
-The scaffold ships with `example.com` placeholders. Replace them with your apex:
+The apex `intouchkeeper.app` is set in these places:
 
 | File | Field |
 |------|-------|
