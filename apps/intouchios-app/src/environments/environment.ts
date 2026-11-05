@@ -17,10 +17,13 @@ export const intouchiosAppEnvironmentConfig: IEnvironmentConfig =
       projectId: 'sneat-eur3-1',
       appId: '1:588648831063:web:303af7e0c5f8a7b10d6b12',
       apiKey: 'AIzaSyCeQu1WC182yD0VHrRm4nHUxVf27fY-MLQ',
-      // authDomain intentionally omitted: appEnvironmentConfig defaults it to the
-      // current origin, so sign-in stays same-origin whether the app is served at
-      // intouchkeeper.app, a *.web.app host, or a preview channel. (intouchkeeper.app must be a
-      // Firebase Auth authorized domain serving /__/auth/handler.)
+      // Redirect sign-in needs a SAME-SITE authDomain: with the shared default
+      // (auth.sneat.co) browser storage partitioning makes getRedirectResult()
+      // come back empty after Google returns. intouchkeeper.app/__/* is proxied
+      // to Firebase by the shared sneat-firebase-auth-proxy Worker (sneat-sites),
+      // and the domain is a Firebase authorized domain with
+      // https://intouchkeeper.app/__/auth/handler on the OAuth client.
+      authDomain: 'intouchkeeper.app',
       messagingSenderId: '588648831063',
       measurementId: 'G-TYBDTV738R',
     },
