@@ -1,4 +1,4 @@
-// Main entry point for intouchios.app
+// Main entry point for the InTouchKeeper app (intouchkeeper.app)
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import {
@@ -25,7 +25,7 @@ bootstrapApplication(App, {
     // `as SneatApp`: the template's placeholder appId isn't in @sneat/core's
     // SneatApp union yet. Remove the cast once @sneat/core allows any string
     // (or once the renamed app's id is registered).
-    provideAppInfo({ appId: 'intouchios' as SneatApp, appTitle: 'Intouchios.app' }),
+    provideAppInfo({ appId: 'intouchios' as SneatApp, appTitle: 'InTouchKeeper' }),
     provideRouter([...appRoutes, ...authRoutes]),
     provideRolesByType(undefined),
   ],

@@ -9,7 +9,7 @@ import { UserRequiredFieldsService } from '@sneat/auth-ui';
 import { SpacesCardComponent } from '@sneat/space-components';
 import { SpaceService } from '@sneat/space-services';
 
-// Authenticated landing page for intouchios.app. Reuses the shared
+// Authenticated landing page for InTouchKeeper. Reuses the shared
 // SpacesCardComponent to list the user's spaces. The menu button opens the side
 // menu (in the app shell) which shows the signed-in user + sign-out.
 @Component({
@@ -33,7 +33,7 @@ import { SpaceService } from '@sneat/space-services';
         <ion-buttons slot="start">
           <ion-menu-button />
         </ion-buttons>
-        <ion-title>Intouchios.app</ion-title>
+        <ion-title>InTouchKeeper</ion-title>
       </ion-toolbar>
     </ion-header>
     <ion-content class="ion-padding">
