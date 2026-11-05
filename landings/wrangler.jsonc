@@ -1,9 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // PLACEHOLDER that must not deploy: ./customize.sh renames it to your extension
-  // id. Never rename it to `template` — a Worker with that name once consumed a
-  // slot on the Cloudflare Free plan (100 Workers) for nothing.
-  "name": "REPLACE-ME-before-deploy",
+  // Worker name = the extension id. Each Worker consumes a slot on the
+  // Cloudflare Free plan (100 Workers), so never deploy under a throwaway name.
+  "name": "intouchios",
   "compatibility_date": "2026-06-23",
   "workers_dev": true,
   // Assets-only: NO Worker script. Every request is answered by Cloudflare static
@@ -36,6 +35,6 @@
   // Do it once in the Cloudflare dashboard (or with a DNS-scoped token), then
   // CI keeps the worker in sync. See docs/HOSTING.md.
   // "routes": [
-  //   { "pattern": "example.com", "custom_domain": true }
+  //   { "pattern": "intouchkeeper.app", "custom_domain": true }
   // ]
 }

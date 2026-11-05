@@ -1,46 +1,53 @@
-# sneat-ext-template
+# intouchios — InTouchKeeper
 
-> **DEFAULT: a new extension's contract is created as `libs/<family>/` in
-> [`sneat-co/sneat-ext-contracts`](https://github.com/sneat-co/sneat-ext-contracts)
-> (see its README + the scaffold generator). A standalone `ext-<id>` contract
-> repo, scaffolded from
-> [`sneat-ext-contract-template`](../sneat-ext-contract-template), is used
-> ONLY when that has been explicitly decided by the founder.**
+**InTouchKeeper** ([intouchkeeper.app](https://intouchkeeper.app)) — *stay close
+to the people who matter.* Helps people keep in touch with friends and family
+(especially long-distance friends, expats and relatives abroad): remembers
+context, surfaces meaningful moments, suggests authentic replies. Human
+relationship maintenance — not AI companionship, surveillance or a CRM.
 
-Starter implementation repository for a Sneat extension. It contains an Nx
-workspace, Angular/Ionic app, and one host-facing runtime package.
+`intouchios` is the internal Sneat extension ID (a Latin-style suffix, **not**
+Apple iOS). InTouchKeeper is both a standalone web product and an extension
+inside sneat.app.
+
+## Confirmed product decisions
+
+- Storage: a **user-owned Git repository** (mandatory in MVP) holding data in
+  the existing **inGitDB** format, accessed only through **dalgo**. Git is
+  canonical; hosted caches must be rebuildable.
+- Cloud is the single intelligence/monitoring engine; **Telegram** is the first
+  premium live connector (authorized chats only, explicit opt-in).
+- No automatic sending or reacting — the user approves every outbound message.
+- CLI is `sneat intouch` inside the Sneat CLI (no standalone CLI); the agent
+  skill is `intouchkeeper`.
+- Sneat identity, billing and backend are shared; branding/onboarding are
+  InTouchKeeper's own. Premium price (€7.99/mo, €69.99/yr) is a hypothesis.
 
 ## Repository model
 
-- `<id>` owns the implementation app and `@sneat/extension-<id>` runtime.
-- The public `@sneat/extension-<id>-contract` package defaults to living in
-  `sneat-ext-contracts` (`libs/<id>/`). A standalone `ext-<id>` repo owning it
-  instead is the explicit-decision exception.
-
-The implementation never copies contract source. It consumes the published
-contract package just as another extension would.
+- This repo owns the implementation app (`apps/intouchios-app`), the
+  `@sneat/extension-intouchios` runtime, the Go backend module and the
+  intouchkeeper.app landing (`landings/`).
+- The public `@sneat/extension-intouchios-contract` lives in
+  [`sneat-co/sneat-ext-contracts`](https://github.com/sneat-co/sneat-ext-contracts)
+  as `libs/intouchios/` (published at 0.1.0; still the template's starter
+  list types — the relationship-memory types replace them as the spec lands).
 
 ## Layout
 
 ```text
 apps/
-  template-app/        # Ionic composition root
-  template-app-e2e/    # Playwright harness
-libs/extensions/template/
-  runtime/             # @sneat/extension-template
-landings/               # Astro marketing site (see landings/README.md)
-backend/                # Go domain module (see backend/README.md)
+  intouchios-app/        # Ionic composition root
+  intouchios-app-e2e/    # Playwright harness
+libs/extensions/intouchios/
+  runtime/               # @sneat/extension-intouchios
+landings/                # Astro marketing site for intouchkeeper.app
+backend/                 # Go domain module (dalgo only)
 ```
-
-This demo pairs with the exception-path
-[`sneat-ext-contract-template`](../sneat-ext-contract-template)
-repository, which owns
-`@sneat/extension-template-contract`. A real new extension should default to
-`sneat-ext-contracts` instead — see the banner above.
 
 ## Backend
 
-`backend/` is a Go domain module (`github.com/sneat-co/template/backend`) built
+`backend/` is a Go domain module (`github.com/sneat-co/intouchios/backend`) built
 to the org's
 [ports-and-adapters standard](https://github.com/sneat-co/sneat-specs/blob/main/standards/extension-backend-architecture.md):
 it depends on `dal-go/dalgo` only — never `sneat-go-core`, `sneat-core-modules`,
@@ -66,10 +73,10 @@ export concrete services, pages, or components for other extension libraries to
 consume.
 
 ```ts
-import { provideTemplate, templateSpaceRoutes } from '@sneat/extension-template';
+import { provideIntouchios, intouchiosSpaceRoutes } from '@sneat/extension-intouchios';
 
 bootstrapApplication(App, {
-  providers: [...provideTemplate(), provideRouter(templateSpaceRoutes)],
+  providers: [...provideIntouchios(), provideRouter(intouchiosSpaceRoutes)],
 });
 ```
 
@@ -77,17 +84,7 @@ Extension libraries use contract tokens; only the app composition root imports a
 different extension's runtime package. Reusable components deserve a separate
 `@sneat/extension-<id>-ui` package only when another extension needs them.
 
-## Create a new extension
-
-Clone this repository as `<id>`, rename `template` with `./customize.sh <id>`
-(this also replaces the `REPLACE-ME-before-deploy` Cloudflare Worker name in
-`landings/wrangler.jsonc`; creating a Worker consumes a slot on the Free plan,
-so never deploy under a placeholder name),
-and add the contract as `libs/<id>/` in `sneat-ext-contracts` (the default —
-see its README + the scaffold generator). Only when a standalone contract
-repo has been explicitly decided, create a paired `ext-<id>` repository from
-`sneat-ext-contract-template` instead. Publish the contract first, update the
-implementation's dependency range, then build:
+## Development
 
 ```sh
 pnpm install

@@ -22,8 +22,8 @@ const wrangler = (file) =>
       .replace(/,\s*([}\]])/g, '$1'),
   );
 
-test('both wrangler configs are assets-only with the SPA fallback', () => {
-  for (const file of ['wrangler.jsonc', 'wrangler.demo.jsonc']) {
+test('wrangler config is assets-only with the SPA fallback', () => {
+  for (const file of ['wrangler.jsonc']) {
     const cfg = wrangler(file);
     assert.equal(cfg.main, undefined, `${file}: no Worker script, every request is free`);
     assert.equal(cfg.assets.binding, undefined, file);

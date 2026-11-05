@@ -1,27 +1,13 @@
 # AI agent guidance
 
-This is a **Sneat extension product/app repo template**. It scaffolds the
-`<id>` implementation/app repo, not the extension's contract.
+This is **intouchios**, the implementation/app repo for **InTouchKeeper**
+(intouchkeeper.app). Read `README.md` for the confirmed product decisions —
+do not silently override them (Git-owned inGitDB storage via dalgo only, no
+auto-sending, Telegram-first cloud monitoring, `sneat intouch` CLI).
 
-**DEFAULT contract home:** `@sneat/extension-<id>-contract` is created as
-`libs/<id>/` in `sneat-co/sneat-ext-contracts` (see its README + the scaffold
-generator) — not a standalone repo. Use the split below (`ext-<id>` as its own
-repo, scaffolded from `sneat-ext-contract-template`) ONLY when a standalone
-contract repo has been explicitly decided by the founder.
-
-Use the current Sneat repo split:
-
-- `<id>`: product / implementation / app repo.
-- `sneat-ext-contracts` (`libs/<id>/`): the default home for
-  `@sneat/extension-<id>-contract`.
-- `ext-<id>` (exception path only): standalone public extension-definition
-  repo with `typespec/`, `backend/`, and `frontend/`, scaffolded from
-  `sneat-ext-contract-template`.
-
-For extensions with cross-repo consumers, publish the contract from its home
-(`sneat-ext-contracts` by default, or `ext-<id>/frontend` in the exception
-case) as `@sneat/extension-<id>-contract` and keep implementation internals in
-`<id>`.
+- `intouchios` (this repo): product / implementation / app / landing.
+- `sneat-ext-contracts` (`libs/intouchios/`): home of
+  `@sneat/extension-intouchios-contract`. Never copy contract source here.
 
 Build against the shared platform standards.
 

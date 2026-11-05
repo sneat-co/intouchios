@@ -6,11 +6,9 @@ import { createSitemapConfig } from "@sneat/astro/scripts/sitemap.mjs";
 // Used for canonical URLs, Open Graph URLs, and the generated sitemap. Keep it
 // and the `locales` below in step with src/i18n/languages.ts.
 //
-// PUBLIC_SITE_URL overrides it at build time — this template's own demo deploy
-// (ext-template.sneat.dev) sets it via a repo variable, so the committed default
-// stays an obvious placeholder that forks replace. Forks either set the string
-// below or their own PUBLIC_SITE_URL.
-const SITE_URL = process.env.PUBLIC_SITE_URL || "https://example.com";
+// PUBLIC_SITE_URL (a repo variable) overrides it at build time, e.g. for a
+// preview host.
+const SITE_URL = process.env.PUBLIC_SITE_URL || "https://intouchkeeper.app";
 
 // https://astro.build/config
 export default defineConfig({
